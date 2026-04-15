@@ -14,18 +14,24 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.text.DecimalFormat;
 import java.util.Random;
 
 public class MainActivity extends AppCompatActivity {
 
-    Button buttonAvancar, buttonVoltar;
+    Button buttonImc;
     ImageView imageview;
-    int imagens[] = new int[]{R.drawable.cachorro,
-            R.drawable.gardem,
-            R.drawable.happy,
-            R.drawable.patinho,
-            R.drawable.porquinho};
-    int i = 0;
+    EditText edtPeso, edtAltura;
+    int imagens[] = new int[]{R.drawable.abaixopeso,
+            R.drawable.normal,
+            R.drawable.obesidade1,
+            R.drawable.obesidade2,
+            R.drawable.obesidade3,
+            R.drawable.sobrepeso,
+            R.drawable.perfil
+    };
+
+    TextView txtImc;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -39,31 +45,37 @@ public class MainActivity extends AppCompatActivity {
         });
 
 
-        buttonVoltar = findViewById(R.id.btnVoltar);
-        buttonAvancar = findViewById(R.id.btnAvancar);
+        buttonImc = findViewById(R.id.btnImc);
         imageview = findViewById(R.id.imageView);
+        edtPeso = findViewById(R.id.edtPeso);
+        edtAltura = findViewById(R.id.edtAltura);
+        txtImc = findViewById(R.id.txtImc);
 
-        buttonAvancar.setOnClickListener(v -> {
-            i++;
-            if(i >= imagens.length){
-                i = 0;
-            }
-            imageview.setImageResource(imagens[i]);
-        });
+        imageview.setImageResource(imagens[6]);
 
-        buttonVoltar.setOnClickListener(v -> {
-            i--;
-            if(i <0){
-                i = imagens.length-1;
-            }
-            imageview.setImageResource(imagens[i]);
+        buttonImc.setOnClickListener(v -> {
+            double imc = 0;
+
+            DecimalFormat dc = new DecimalFormat();
+
+            double altura = Double.parseDouble(edtAltura.getText().toString());
+            double peso = Double.parseDouble(edtPeso.getText().toString());
+
+            imc = peso / (altura*altura);
+
+            txtImc.setText(dc.format(imc));
+
+            if(imc < 19){imageview.setImageResource(R.drawable.abaixopeso); return;};
+            if(imc < 25){imageview.setImageResource(R.drawable.normal); return;};
+            if(imc < 30){imageview.setImageResource(R.drawable.sobrepeso); return;};
+            if(imc < 34){imageview.setImageResource(R.drawable.obesidade1); return;};
+            if(imc < 40){imageview.setImageResource(R.drawable.obesidade2); return;};
+            if(imc > 40){imageview.setImageResource(R.drawable.obesidade3); return;};
+
+
+
         });
 
     }
 
-    @Override
-    protected void onResume() {
-        super.onResume();
-        imageview.setImageResource(imagens[i]);
-    }
 }
