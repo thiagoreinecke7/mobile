@@ -3,6 +3,7 @@ package com.ifsc.myapplication;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -12,10 +13,14 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.Random;
+
 public class MainActivity extends AppCompatActivity {
 
     int i = 0;
     TextView tv;
+
+    EditText editTextMin, editTextMax;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,10 +36,31 @@ public class MainActivity extends AppCompatActivity {
         Log.v("ciclovida", "onCreate");
 
         Button b = findViewById(R.id.button);
+        tv = findViewById(R.id.textView2);
+        editTextMax = findViewById(R.id.edMax);
+        editTextMin = findViewById(R.id.edMin);
 
         b.setOnClickListener(v -> {
-            i++;
-            tv.setText(Interger.toString(i));
+            String strEdmin = editTextMin.getText().toString();
+            String strEdmax = editTextMax.getText().toString();
+
+            if (strEdmin.isEmpty()){
+                editTextMin.setError("Informe o valor min");
+                return;
+            }
+
+            if (strEdmax.isEmpty()){
+                editTextMax.setError("Informe o valor max");
+                return;
+            }
+
+            int min, max;
+            min = Integer.parseInt(strEdmin);
+            max = Integer.parseInt(strEdmax);
+
+            Random random = new Random();
+
+            tv.setText(Integer.toString(random.nextInt(max-min)+1));
         });
     }
 
