@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -17,10 +18,14 @@ import java.util.Random;
 
 public class MainActivity extends AppCompatActivity {
 
+    Button buttonAvancar, buttonVoltar;
+    ImageView imageview;
+    int imagens[] = new int[]{R.drawable.cachorro,
+            R.drawable.gardem,
+            R.drawable.happy,
+            R.drawable.patinho,
+            R.drawable.porquinho};
     int i = 0;
-    TextView tv;
-
-    EditText editTextMin, editTextMax;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,44 +38,32 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        Log.v("ciclovida", "onCreate");
 
-        Button b = findViewById(R.id.button);
-        tv = findViewById(R.id.textView2);
-        editTextMax = findViewById(R.id.edMax);
-        editTextMin = findViewById(R.id.edMin);
+        buttonVoltar = findViewById(R.id.btnVoltar);
+        buttonAvancar = findViewById(R.id.btnAvancar);
+        imageview = findViewById(R.id.imageView);
 
-        b.setOnClickListener(v -> {
-            String strEdmin = editTextMin.getText().toString();
-            String strEdmax = editTextMax.getText().toString();
-
-            if (strEdmin.isEmpty()){
-                editTextMin.setError("Informe o valor min");
-                return;
+        buttonAvancar.setOnClickListener(v -> {
+            i++;
+            if(i >= imagens.length){
+                i = 0;
             }
-
-            if (strEdmax.isEmpty()){
-                editTextMax.setError("Informe o valor max");
-                return;
-            }
-
-            int min, max;
-            min = Integer.parseInt(strEdmin);
-            max = Integer.parseInt(strEdmax);
-
-            Random random = new Random();
-
-            tv.setText(Integer.toString(random.nextInt(max-min)+1));
+            imageview.setImageResource(imagens[i]);
         });
+
+        buttonVoltar.setOnClickListener(v -> {
+            i--;
+            if(i <0){
+                i = imagens.length-1;
+            }
+            imageview.setImageResource(imagens[i]);
+        });
+
     }
 
     @Override
-    protected void onPause() {
-        super.onPause();
-        Toast.makeText(this, "Olá",Toast.LENGTH_SHORT).show();
-        Log.v("ciclovida", "onPause");
-
+    protected void onResume() {
+        super.onResume();
+        imageview.setImageResource(imagens[i]);
     }
-
-
 }
